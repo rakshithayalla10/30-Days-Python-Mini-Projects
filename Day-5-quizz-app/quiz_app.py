@@ -1,6 +1,4 @@
-
 # Day 5 - Python Quiz Application
-
 questions = [
     {
         "question": "Which language are we learning?",
@@ -28,39 +26,29 @@ questions = [
         "answer": "B"
     }
 ]
-
-
 def run_quiz():
     score = 0
-
     print("\n================================")
     print("      PYTHON QUIZ APPLICATION")
     print("================================")
-
     for item in questions:
         print("\n" + item["question"])
-
         for option in item["options"]:
             print(option)
-
         while True:
             answer = input("Enter your answer (A/B/C/D): ").strip().upper()
-
             if answer in ["A", "B", "C", "D"]:
                 break
             else:
                 print("Invalid input! Enter A, B, C, or D.")
-
         if answer == item["answer"]:
             print("Correct answer!")
             score += 1
         else:
             print("Wrong answer!")
             print("Correct answer:", item["answer"])
-
     total = len(questions)
     percentage = (score / total) * 100
-
     print("\n================================")
     print("           QUIZ RESULT")
     print("================================")
@@ -69,7 +57,6 @@ def run_quiz():
     print("Wrong Answers:", total - score)
     print("Your Score:", score, "/", total)
     print("Percentage:", percentage, "%")
-
     if percentage >= 80:
         print("Excellent performance!")
     elif percentage >= 50:
@@ -78,7 +65,5 @@ def run_quiz():
         print("Keep learning and try again!")
 
     print("================================")
-
-
 if __name__ == "__main__":
     run_quiz()
