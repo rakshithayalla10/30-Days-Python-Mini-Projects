@@ -2,11 +2,13 @@
 import os
 
 try:
-    from pypdf import PdfWriter
-except ImportError:
+    from importlib import import_module
+
+    PdfWriter = import_module("pypdf").PdfWriter
+except ModuleNotFoundError:
     try:
-        from PyPDF2 import PdfWriter
-    except ImportError:
+        PdfWriter = import_module("PyPDF2").PdfWriter
+    except ModuleNotFoundError:
         raise ImportError(
             "Missing PDF library. Install it using: "
             "python -m pip install pypdf"
